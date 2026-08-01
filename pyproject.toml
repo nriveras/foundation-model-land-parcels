@@ -1,0 +1,96 @@
+[project]
+name = "sam2-parcel-segmentation"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "geopandas==1.1.4",
+    "shapely==2.1.2",
+    "pyproj==3.7.1",
+    "rasterio==1.4.4",
+    "opencv-python-headless==5.0.0.93",
+    "scikit-image==0.25.2",
+    "scipy==1.15.3",
+    "pillow==12.2.0",
+    "tqdm==4.70.0",
+    "huggingface-hub==1.25.1",
+    "gdown==6.1.0",
+    "patool==4.0.1",
+    "xarray==2025.6.1",
+    "rioxarray==0.19.0",
+    "networkx==3.4.2",
+    "matplotlib==3.10.9",
+    "requests==2.34.2",
+    "ipykernel==7.3.0",
+    "nbformat==5.10.4",
+    "nbconvert==7.17.1",
+    "papermill==2.7.0",
+    "torch==2.13.0",
+    "torchvision==0.28.0",
+    "python-dotenv>=1.2.2",
+    "leafmap==0.63.0",
+    "localtileserver==1.0.0",
+    "spacy==3.8.14",
+    "transformers==5.14.1",
+    "buildingregulariser==0.2.5",
+    "scikit-learn==1.7.2",
+]
+
+# torch/torchvision come from the CPU wheel index, not PyPI.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# segment-geospatial is NOT listed above on purpose: its own [samgeo3] extra
+# pins nothing (bare "geopandas", "shapely"), so resolving it alongside our
+# pinned versions makes uv/pip backtrack through years of old geopandas
+# releases. Install it with --no-deps after `uv sync` instead (see README).
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "A",    # builtins
+    "ANN",  # annotations
+    "ARG",  # unused arguments
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "C90",  # mccabe
+    "E",    # pycodestyle
+    "ERA",  # eradicate commented out code
+    "F",    # pyflakes
+    "FURB", # refurb
+    "I",    # isort
+    "INP",  # implicit namespace packages
+    "ISC",  # import conventions
+    "N",    # pep8-naming
+    "NPY",  # numpy
+    "PD",   # pandas
+    "PGH",  # pygrep-hooks
+    "PLE",  # pylint errors
+    "PLW",  # pylint warnings
+    "PT",   # pytest
+    "PTH",  # pathlib
+    "RUF",  # ruff specific
+    "S",    # bandit, security
+    "SIM",  # simplify
+    "SLF",  # self
+    "UP",   # pyupgrade
+    "W",    # pycodestyle warnings
+]
+# D (pydocstyle) deliberately excluded: house style is no comments/docstrings
+# unless the WHY is non-obvious, so enforcing docstring presence would fight
+# the convention this codebase already follows.
+ignore = [
+    "UP047",  # PEP695 generics; not used here
+    "ANN401", # allow Any
+    "PD015",  # pd.merge vs DataFrame.merge, not applicable
+    "S108",   # hardcoded /tmp paths, not applicable
+]
